@@ -1,0 +1,13 @@
+--- a/tuxedo_compatibility_check/tuxedo_compatibility_check.c
++++ b/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+@@ -220,6 +220,10 @@
+ };
+ 
+ bool tuxedo_is_compatible(void) {
++	if (dmi_match(DMI_SYS_VENDOR, "MECHREVO") &&
++	    dmi_match(DMI_BOARD_NAME, "GM5PGEE"))
++		return true;
++
+ 	if (dmi_check_system(tuxedo_dmi_string_match)
+ 	    || (x86_match_cpu(skip_tuxedo_dmi_string_check_match)
+ 	    && !x86_match_cpu(force_tuxedo_dmi_string_check_match))) {

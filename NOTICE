@@ -1,0 +1,26 @@
+MECHREVO GM5PGEE TUXEDO driver community rebuild
+================================================
+
+This repository contains a community rebuild of:
+
+  tuxedo-drivers v4.26.1
+  Upstream: https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers
+  Upstream commit: be20bb8a180ce265f0bf189e9f6e1046bdf908fb
+  Upstream copyright: Copyright (c) TUXEDO Computers GmbH <tux@tuxedocomputers.com>
+  Upstream license: GPL-2.0-or-later
+
+Modifications made in this repository (2026-12-28):
+
+  1. Added a DMI allowlist condition in
+     tuxedo_compatibility_check/tuxedo_compatibility_check.c:
+       DMI_SYS_VENDOR == "MECHREVO" and DMI_BOARD_NAME == "GM5PGEE"
+  2. Changed the package and DKMS version to 4.26.1+gm5pgee1.
+  3. Added /etc/modules-load.d/tuxedo-gm5pgee.conf for boot-time module loading.
+  4. Added documentation, packaging metadata, and reproducible source archive.
+
+The modified source is distributed under GPL-2.0-or-later. See LICENSE for the
+full license text and COPYRIGHT for upstream copyright information.
+
+This project is not affiliated with, endorsed by, or supported by TUXEDO
+Computers GmbH or MECHREVO. Product names are used only to describe hardware
+compatibility.
